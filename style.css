@@ -1,0 +1,609 @@
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --accent-color: #e74c3c;
+    --background-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --light-text: #7f8c8d;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+.dark-mode {
+    --primary-color: #4da6ff;
+    --secondary-color: #3988d4;
+    --accent-color: #ff6b6b;
+    --background-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #f5f5f5;
+    --light-text: #b0b0b0;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+    padding: var(--spacing-md);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 头部样式 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.dark-mode header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.02);
+}
+
+.logo i {
+    font-size: 2.2rem;
+}
+
+.search-container {
+    display: flex;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.search-container input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.search-container button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-container button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.search-container button:active {
+    transform: translateY(0);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    margin-left: var(--spacing-md);
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lang-toggle {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    background-color: rgba(52, 152, 219, 0.1);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lang-toggle:hover {
+    background-color: rgba(52, 152, 219, 0.2);
+    transform: translateY(-2px);
+}
+
+.lang-toggle:active {
+    transform: translateY(0);
+}
+
+/* 主内容区域 */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 卡片样式 */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: var(--spacing-lg);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    position: relative;
+}
+
+.card-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+/* 当前天气样式 */
+.current-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.temp-main {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: var(--spacing-md) 0;
+    color: var(--text-color);
+    position: relative;
+}
+
+.temp-main::after {
+    content: '°C';
+    font-size: 1.5rem;
+    position: absolute;
+    top: 10px;
+    right: -30px;
+}
+
+.weather-desc {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--light-text);
+    text-transform: capitalize;
+}
+
+.weather-icon {
+    font-size: 5rem;
+    margin: var(--spacing-md) 0;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.card:hover .weather-icon {
+    transform: scale(1.05);
+}
+
+/* 天气详情 */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    width: 100%;
+    margin-top: var(--spacing-lg);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.detail-item:hover {
+    transform: translateY(-3px);
+    background: rgba(52, 152, 219, 0.15);
+}
+
+.detail-item i {
+    font-size: 1.8rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-color);
+}
+
+.detail-label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* 小时预报 */
+.hourly-forecast {
+    overflow-x: auto;
+    padding-bottom: var(--spacing-md);
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) transparent;
+}
+
+.hourly-forecast::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-forecast::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hourly-forecast::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+.hourly-container {
+    display: flex;
+    gap: var(--spacing-md);
+    min-width: max-content;
+    padding-bottom: var(--spacing-sm);
+}
+
+.hour-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    padding: var(--spacing-md);
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.hour-item:hover {
+    transform: translateY(-5px);
+    background: rgba(52, 152, 219, 0.15);
+}
+
+.hour-time {
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hour-icon {
+    font-size: 2rem;
+    margin: var(--spacing-sm) 0;
+    color: var(--primary-color);
+}
+
+.hour-temp {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.hour-precipitation {
+    font-size: 0.9rem;
+    color: var(--light-text);
+    margin-top: 5px;
+}
+
+/* 建议部分 */
+.recommendation-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.recommendation-card {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+    gap: var(--spacing-md);
+    transition: var(--transition);
+}
+
+.recommendation-card:hover {
+    transform: translateX(5px);
+    background: rgba(52, 152, 219, 0.15);
+}
+
+.recommendation-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    min-width: 40px;
+    text-align: center;
+}
+
+.recommendation-content h3 {
+    margin-bottom: 5px;
+}
+
+.recommendation-content p {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+/* 当地推荐 */
+.local-recommendations {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.local-item {
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.local-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.local-img {
+    height: 150px;
+    background-color: #3498db;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition);
+}
+
+.local-item:hover .local-img {
+    transform: scale(1.05);
+}
+
+.local-content {
+    padding: var(--spacing-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.local-content h3 {
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.local-content p {
+    color: var(--light-text);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-sm);
+    flex: 1;
+}
+
+.local-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+}
+
+.local-tag {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.local-tag:hover {
+    background-color: var(--secondary-color);
+}
+
+/* 图表容器 */
+.chart-container {
+    height: 300px;
+    margin-top: var(--spacing-md);
+    position: relative;
+}
+
+/* 加载状态 */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    font-size: 1.5rem;
+    color: var(--light-text);
+}
+
+.loading i {
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-md) 0;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .temp-main {
+        font-size: 3.5rem;
+    }
+
+    .weather-icon {
+        font-size: 4rem;
+    }
+
+    .search-container {
+        max-width: 100%;
+        order: 3;
+        width: 100%;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .local-recommendations {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .temp-main {
+        font-size: 3rem;
+    }
+
+    .weather-icon {
+        font-size: 3.5rem;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+}
